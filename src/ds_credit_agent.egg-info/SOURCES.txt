@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/ds_credit/__init__.py
+src/ds_credit/classifier.py
+src/ds_credit/cli.py
+src/ds_credit/extractor.py
+src/ds_credit/subjects.py
+src/ds_credit_agent.egg-info/PKG-INFO
+src/ds_credit_agent.egg-info/SOURCES.txt
+src/ds_credit_agent.egg-info/dependency_links.txt
+src/ds_credit_agent.egg-info/entry_points.txt
+src/ds_credit_agent.egg-info/requires.txt
+src/ds_credit_agent.egg-info/top_level.txt
+tests/test_classifier.py
+tests/test_extractor.py
+tests/test_subjects.py

@@ -1,0 +1,2 @@
+[console_scripts]
+ds-credit-report = ds_credit.cli:main
