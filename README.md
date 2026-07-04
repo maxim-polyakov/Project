@@ -4,7 +4,18 @@
 
 ## Запуск
 
-Локально:
+Быстрый запуск через Docker UI:
+
+```bash
+docker compose up web
+```
+
+После запуска откройте `http://localhost:8001`. В браузере доступны кнопки:
+
+- `Запустить тесты` — запускает `pytest` и показывает результат.
+- `Показать отчёт` — выводит отчёт по документам и предметам оплаты.
+
+Локальный запуск без Docker:
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -12,27 +23,21 @@ python -m pytest
 python -m ds_credit.cli --dataset dataset
 ```
 
-Через Docker:
+Дополнительные Docker-команды:
 
 ```bash
-docker build -t ds-credit-agent .
-docker run --rm -p 8001:8000 ds-credit-agent
 docker compose run --rm test
+docker compose run --rm report
+docker run --rm -p 8001:8000 ds-credit-agent
 ```
-
-Веб-интерфейс:
-
-```bash
-docker compose up web
-```
-
-После запуска откройте `http://localhost:8001`. На странице есть кнопки для запуска `pytest` и вывода отчёта по датасету.
 
 Локально UI можно запустить так:
 
 ```bash
 uvicorn ds_credit.web:app --host 0.0.0.0 --port 8000
 ```
+
+В этом случае откройте `http://localhost:8000`.
 
 ## Технологии
 
@@ -67,7 +72,7 @@ uvicorn ds_credit.web:app --host 0.0.0.0 --port 8000
 
 Если после установки хочется запускать короткую команду `ds-credit-report --dataset dataset`, убедитесь, что папка Python Scripts добавлена в `PATH`. На Windows `pip` может установить скрипт в `C:\Users\<user>\AppData\Roaming\Python\Python313\Scripts`.
 
-В Docker тесты запускаются командой `docker compose run --rm test`, отчёт — `docker compose run --rm report`, веб-UI — `docker compose up web`.
+В Docker тесты запускаются командой `docker compose run --rm test`, отчёт — `docker compose run --rm report`, веб-UI — `docker compose up web`. Compose публикует UI на `localhost:8001`, чтобы не конфликтовать с часто занятым портом `8000`.
 
 ## Примеры
 
