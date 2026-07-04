@@ -8,7 +8,10 @@ version = "0.1.0"
 description = "AI-agent prototype for checking subsidized credit document packages."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "fastapi>=0.116",
+    "uvicorn[standard]>=0.35",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

@@ -10,7 +10,19 @@
 | `invoice_002.txt` | invoice | invoice | 1.00 | 900000.0 | 2025-02-28 | 5047123456 | АО «АгроСнаб» | OK |
 | `act_001.txt` | act | act | 0.65 | 1250000.0 | 2025-03-24 | 7701234567 | ООО «ТехАгро» | OK |
 | `act_002.txt` | act | act | 0.76 | 500000.0 | 2025-04-01 | 504712345678 | ИП Смирнов В.А. | OK |
-| `scan_ocr_001.txt` | unknown | unknown | 0.00 | None | 2025-03-01 | None | None | ручная проверка |
+| `scan_ocr_001.txt` | unknown | unknown | 0.00 | None | None | None | None | ручная проверка |
+
+## Field Quality
+
+| file | amount | date | inn | contractor | subject |
+|---|---|---|---|---|---|
+| `contract_001.txt` | OK | OK | OK | OK | OK |
+| `spec_001.txt` | OK | OK | OK | OK | OK |
+| `invoice_001.txt` | OK | OK | OK | OK | OK |
+| `invoice_002.txt` | OK | OK | OK | OK | OK |
+| `act_001.txt` | OK | OK | OK | OK | OK |
+| `act_002.txt` | OK | OK | OK | OK | OK |
+| `scan_ocr_001.txt` | manual review | manual review | manual review | manual review | manual review |
 
 ## Subject Checks
 

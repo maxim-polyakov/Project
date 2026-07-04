@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8001:8000"
+    command: uvicorn ds_credit.web:app --host 0.0.0.0 --port 8000
+
+  report:
+    build: .
+    command: python -m ds_credit.cli --dataset dataset
+
+  test:
+    build: .
+    command: python -m pytest

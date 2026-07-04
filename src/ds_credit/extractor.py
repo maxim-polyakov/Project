@@ -219,7 +219,7 @@ def _extract_date(text: str) -> str | None:
     ]
 
     for pattern in patterns:
-        match = re.search(pattern, text, re.IGNORECASE)
+        match = _first_non_negated_match(pattern, text)
         if match:
             parsed = _parse_date(match.group(1))
             if parsed:
@@ -254,6 +254,14 @@ def _safe_date(year: int, month: int, day: int) -> date | None:
         return date(year, month, day)
     except ValueError:
         return None
+
+
+def _first_non_negated_match(pattern: str, text: str) -> re.Match[str] | None:
+    for match in re.finditer(pattern, text, re.IGNORECASE):
+        prefix = text[max(0, match.start(1) - 4) : match.start(1)].lower()
+        if not re.search(r"не\s*$", prefix):
+            return match
+    return None
 
 
 def _extract_inn(text: str) -> str | None:

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">Dataset processing summary</title>
+  <desc id="desc">Bar chart with successful document classification, field extraction and subject checks.</desc>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="40" y="42" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">Dataset processing summary</text>
+  <text x="40" y="70" font-family="Arial, sans-serif" font-size="14" fill="#4b5563"> 57C;LB0BK ;>:0;L=>3> ?09?;09=0 157 2=5H=8E API</text>
+
+  <line x1="180" y1="290" x2="710" y2="290" stroke="#d1d5db" stroke-width="1"/>
+  <line x1="180" y1="230" x2="710" y2="230" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="180" y1="170" x2="710" y2="170" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="180" y1="110" x2="710" y2="110" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="40" y="126" font-family="Arial, sans-serif" font-size="15" fill="#111827">Classification</text>
+  <rect x="180" y="102" width="454" height="32" rx="6" fill="#2563eb"/>
+  <text x="648" y="124" font-family="Arial, sans-serif" font-size="14" fill="#111827">7 / 7</text>
+
+  <text x="40" y="186" font-family="Arial, sans-serif" font-size="15" fill="#111827">Expected fields</text>
+  <rect x="180" y="162" width="454" height="32" rx="6" fill="#16a34a"/>
+  <text x="648" y="184" font-family="Arial, sans-serif" font-size="14" fill="#111827">30 / 30</text>
+
+  <text x="40" y="246" font-family="Arial, sans-serif" font-size="15" fill="#111827">Subject PASS/FAIL</text>
+  <rect x="180" y="222" width="454" height="32" rx="6" fill="#9333ea"/>
+  <text x="648" y="244" font-family="Arial, sans-serif" font-size="14" fill="#111827">14 / 14</text>
+
+  <text x="180" y="318" font-family="Arial, sans-serif" font-size="12" fill="#6b7280">0%</text>
+  <text x="407" y="318" font-family="Arial, sans-serif" font-size="12" fill="#6b7280">50%</text>
+  <text x="620" y="318" font-family="Arial, sans-serif" font-size="12" fill="#6b7280">100%</text>
+</svg>

@@ -4,15 +4,39 @@
 
 ## Запуск
 
+Локально:
+
 ```bash
 python -m pip install -e ".[dev]"
 python -m pytest
 python -m ds_credit.cli --dataset dataset
 ```
 
+Через Docker:
+
+```bash
+docker build -t ds-credit-agent .
+docker run --rm -p 8001:8000 ds-credit-agent
+docker compose run --rm test
+```
+
+Веб-интерфейс:
+
+```bash
+docker compose up web
+```
+
+После запуска откройте `http://localhost:8001`. На странице есть кнопки для запуска `pytest` и вывода отчёта по датасету.
+
+Локально UI можно запустить так:
+
+```bash
+uvicorn ds_credit.web:app --host 0.0.0.0 --port 8000
+```
+
 ## Технологии
 
-Использован чистый Python без внешних API: регулярные выражения, небольшой парсер русских числительных и правиловая классификация. Такой подход выбран, потому что тестовое должно запускаться локально без ключей и давать воспроизводимый результат. `pytest` используется для проверки обязательных примеров и файлов из `dataset/`.
+Использован Python без внешних API: регулярные выражения, небольшой парсер русских числительных и правиловая классификация. Такой подход выбран, потому что тестовое должно запускаться локально без ключей и давать воспроизводимый результат. `pytest` используется для проверки обязательных примеров и файлов из `dataset/`, `FastAPI` и `Uvicorn` — для лёгкого браузерного UI в Docker.
 
 ## Архитектура
 
@@ -20,7 +44,9 @@ python -m ds_credit.cli --dataset dataset
 - `src/ds_credit/classifier.py` — функция `classify(text)`: скоринг ключевых признаков типов `contract`, `spec`, `invoice`, `act`, `unknown`.
 - `src/ds_credit/subjects.py` — функция `check_subject(subject)`: разрешённые сельхоз-категории, стоп-слова и объяснение решения.
 - `src/ds_credit/cli.py` — CLI-отчёт по датасету.
+- `src/ds_credit/web.py` — браузерный UI для запуска тестов и отчёта.
 - `tests/` — unit-тесты и проверки на тестовых документах.
+- `Dockerfile`, `docker-compose.yml` — запуск UI, отчёта и тестов в контейнере.
 - `REPORT.md` — таблицы результатов по каждому документу и каждому предмету оплаты.
 
 ## Логика пайплайна
@@ -41,6 +67,8 @@ python -m ds_credit.cli --dataset dataset
 
 Если после установки хочется запускать короткую команду `ds-credit-report --dataset dataset`, убедитесь, что папка Python Scripts добавлена в `PATH`. На Windows `pip` может установить скрипт в `C:\Users\<user>\AppData\Roaming\Python\Python313\Scripts`.
 
+В Docker тесты запускаются командой `docker compose run --rm test`, отчёт — `docker compose run --rm report`, веб-UI — `docker compose up web`.
+
 ## Примеры
 
 ```python
@@ -51,7 +79,17 @@ doc_type, confidence = classify("Счёт на оплату №12 от 01.03.202
 matches, score, reason = check_subject("Поставка минеральных удобрений")
 ```
 
-Графики в этом прототипе не строятся: датасет маленький, а результат проверки удобнее читать как таблицу в `REPORT.md`.
+CLI-пример:
+
+```bash
+python -m ds_credit.cli --dataset dataset
+```
+
+Итоговый график по датасету:
+
+![Dataset processing summary](assets/summary_chart.svg)
+
+Подробные таблицы по каждому документу и предмету оплаты находятся в `REPORT.md`.
 
 ## Мотивация участия
 

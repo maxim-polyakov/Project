@@ -32,6 +32,12 @@ def test_extract_dataset_expected_fields() -> None:
             "inn": "5047123456",
             "contractor": "АО «АгроСнаб»",
         },
+        "spec_001.txt": {
+            "amount": 1_250_000.0,
+            "date": "2025-03-01",
+            "inn": "7701234567",
+            "contractor": "ООО «ТехАгро»",
+        },
         "act_001.txt": {
             "amount": 1_250_000.0,
             "date": "2025-03-24",
@@ -56,3 +62,12 @@ def test_extract_dataset_expected_fields() -> None:
 def test_extract_subject_when_present() -> None:
     text = (DATASET_DIR / "invoice_002.txt").read_text(encoding="utf-8")
     assert "семян подсолнечника" in str(extract(text)["subject"])
+
+
+def test_extract_ocr_noise_does_not_use_negated_hints() -> None:
+    text = (DATASET_DIR / "scan_ocr_001.txt").read_text(encoding="utf-8")
+    fields = extract(text)
+
+    assert fields["amount"] is None
+    assert fields["date"] is None
+    assert fields["inn"] is None
